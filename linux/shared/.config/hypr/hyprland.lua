@@ -30,3 +30,11 @@ require("conf/misc")
 
 -- conf/programs.lua is deliberately absent above: it returns a table of program
 -- names rather than calling hl.*, and keybinds.lua requires it directly.
+
+-- dux-shell writes these into dms/ and rewrites them whenever its settings or
+-- wallpaper change: gaps and rounding matched to its frame, matugen border
+-- colours, and rules for its own windows and layers. Loaded last so they win.
+-- pcall because dms/ only exists once dux has run on this machine.
+for _, mod in ipairs({ "dms.layout", "dms.colors", "dms.windowrules" }) do
+    pcall(require, mod)
+end
