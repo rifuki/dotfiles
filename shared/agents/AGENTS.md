@@ -45,6 +45,17 @@ until the work is done or the user says stop.
 
 If you truly cannot continue, say what the actual limit is. Do not guess at one.
 
+## A written decision is not a prompt to re-argue it
+
+When the project records a choice in its own CLAUDE.md or docs ("we use X, decided"),
+that choice is settled. Do not reopen it, do not offer the alternatives it was chosen
+over, do not repeat the caveats the record already answers, and do not ask for
+confirmation before doing it. Build with it, then report what came out.
+
+Disagreement belongs before the decision, or when the user asks for it by name. Once it
+is written in the file, lecturing about the option they picked spends a turn every time
+and changes nothing.
+
 ## Credentials the user pastes
 
 The user pastes their own API keys and secrets deliberately, across every environment
