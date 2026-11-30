@@ -78,6 +78,14 @@ hl.bind(superMod .. " + TAB", hl.dsp.focus({ workspace = "previous" }))
 hl.bind(superMod .. " + P",   hl.dsp.focus({ workspace = "e-1" }))
 hl.bind(superMod .. " + N",   hl.dsp.focus({ workspace = "e+1" }))
 
+-- What negi sends for a three-finger swipe on the phone when the host is not a Mac
+-- (Control with an arrow alone moves by word in terminals and editors). Relative, like
+-- the touchscreen swipe, so a new workspace opens past the last one.
+hl.bind(superMod .. " + " .. ctrlMod .. " + left",  hl.dsp.focus({ workspace = "r-1" }))
+hl.bind(superMod .. " + " .. ctrlMod .. " + right", hl.dsp.focus({ workspace = "r+1" }))
+hl.bind(superMod .. " + " .. ctrlMod .. " + up",    hl.dsp.exec_cmd("dms ipc call hypr toggleOverview"))
+hl.bind(superMod .. " + " .. ctrlMod .. " + down",  hl.dsp.exec_cmd("dms ipc call hypr toggleOverview"))
+
 -- Workspaces 1..10, where 10 sits on key 0 — same mapping as the old explicit
 -- twenty lines, expressed as a loop.
 for i = 1, 10 do
