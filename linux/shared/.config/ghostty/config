@@ -13,9 +13,7 @@ cursor-style-blink = true
 ## Theme & Appearance
 theme = TokyoNight Night
 background = #000000
-# Opaque here; Hyprland's inactive_opacity makes unfocused windows translucent,
-# so the focused terminal stays solid and readable.
-background-opacity = 1.0
+background-opacity = 0.65
 background-blur-radius = 10
 
 ## Window Settings
