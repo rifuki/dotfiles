@@ -9,5 +9,4 @@
 return {
     terminal    = "ghostty",
     fileManager = "dolphin",
-    menu        = "fuzzel",
 }

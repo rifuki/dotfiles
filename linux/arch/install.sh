@@ -89,16 +89,16 @@ if [ -z "$_RESUME_SEL" ]; then
   EXTERNAL=()
 
   LABELS+=("Arch Desktop + Fonts")
-  DESCRIPTIONS+=("Hyprland, Waybar, Fuzzel, Ghostty, PipeWire, NetworkManager, Bluetooth, fonts, screenshot tools")
+  DESCRIPTIONS+=("Hyprland, dux-shell (bar, launcher, notifications, lock), Ghostty, PipeWire, NetworkManager, Bluetooth, fonts")
   _desktop_count=0
-  for _cmd in Hyprland waybar fuzzel ghostty hyprlock hyprpaper dunstify grim slurp wl-copy brightnessctl nvim zsh; do
+  for _cmd in Hyprland dms ghostty grim slurp wl-copy brightnessctl nvim zsh; do
     command -v "$_cmd" &>/dev/null && ((_desktop_count++)) || true
   done
   if ls "$HOME/.local/share/fonts/JetBrainsMono"*"NerdFont"* &>/dev/null 2>&1 || fc-match "JetBrainsMono Nerd Font" >/dev/null 2>&1; then
     ((_desktop_count++)) || true
   fi
-  if [ "$_desktop_count" -ge 14 ]; then STATUS+=("ready"); SELECTED+=(0); EXTERNAL+=(0)
-  elif [ "$_desktop_count" -gt 0 ]; then STATUS+=("${_desktop_count}/14 ready"); SELECTED+=(1); EXTERNAL+=(0)
+  if [ "$_desktop_count" -ge 10 ]; then STATUS+=("ready"); SELECTED+=(0); EXTERNAL+=(0)
+  elif [ "$_desktop_count" -gt 0 ]; then STATUS+=("${_desktop_count}/10 ready"); SELECTED+=(1); EXTERNAL+=(0)
   else STATUS+=("fresh system"); SELECTED+=(1); EXTERNAL+=(0); fi
 
   LABELS+=("Starship")
@@ -242,10 +242,10 @@ if [ "${SELECTED[0]}" = "1" ]; then
   _desktop_pkgs=(
     base-devel git curl wget unzip zsh tmux neovim htop ripgrep fd fzf yazi lua luarocks trash-cli
     xdg-user-dirs xdg-utils fontconfig terminus-font ttf-jetbrains-mono-nerd ttf-firacode-nerd noto-fonts noto-fonts-cjk noto-fonts-emoji
-    hyprland xdg-desktop-portal-hyprland waybar fuzzel ghostty hyprpaper hyprlock swww dunst grim slurp wl-clipboard swappy satty
+    hyprland xdg-desktop-portal-hyprland dux-shell matugen ghostty grim slurp wl-clipboard swappy satty
     pipewire pipewire-alsa pipewire-pulse pipewire-jack wireplumber pavucontrol playerctl brightnessctl
-    networkmanager bluez bluez-utils blueman dolphin ark qt5-wayland qt6-wayland qt5ct qt6ct papirus-icon-theme adw-gtk-theme
-    python-gobject gtk3 imagemagick polkit-kde-agent cliphist wtype github-cli
+    networkmanager bluez bluez-utils dolphin ark qt5-wayland qt6-wayland qt5ct qt6ct papirus-icon-theme adw-gtk-theme
+    python-gobject gtk3 imagemagick wtype github-cli
   )
   install_pacman_packages "${_desktop_pkgs[@]}"
 
@@ -424,7 +424,7 @@ if [ "$_is_vps" = "0" ]; then
     done_msg "~/.config/$_name (arch)"
   done
 else
-  warn_msg "VPS detected — skipping desktop configs (hypr, waybar, fuzzel, dunst, ghostty)"
+  warn_msg "VPS detected — skipping desktop configs (hypr, ghostty)"
 fi
 
 # Symlink cross-platform shared bin scripts

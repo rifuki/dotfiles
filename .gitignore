@@ -51,3 +51,7 @@ shared/.claude/*.local.json
 # Sound mute toggles (play.sh), per machine
 shared/.claude/sounds/mute
 shared/.claude/sounds/*.mute
+
+# Generated at runtime by dux-shell (matugen colors, layout hooks); machine-specific.
+linux/shared/.config/hypr/dms/
+linux/shared/.config/ghostty/themes/dankcolors

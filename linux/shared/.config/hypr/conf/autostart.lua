@@ -36,12 +36,8 @@ hl.on("hyprland.start", function()
     hl.exec_cmd("dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP HYPRLAND_INSTANCE_SIGNATURE")
     hl.exec_cmd("systemctl --user restart xdg-desktop-portal-hyprland xdg-desktop-portal")
 
-    hl.exec_cmd("nm-applet --indicator")
-    hl.exec_cmd("sh -lc 'sleep 3 && nmcli dev wifi rescan'")
-    hl.exec_cmd("waybar")
-    hl.exec_cmd("sh -lc '$HOME/.local/bin/wallpaper-daemon'")
-    hl.exec_cmd("dunst")
-    hl.exec_cmd("copyq")
-    hl.exec_cmd("sh -lc '$HOME/.local/bin/three-finger-drag'")
+    -- dux-shell (dms): bar, notifications, launcher, control center, clipboard,
+    -- lock and wallpaper, plus the NetworkManager secret agent nm-applet used to be.
+    hl.exec_cmd("dms run")
     hl.exec_cmd("hyprctl setcursor theme_miku-cursor 24")
 end)

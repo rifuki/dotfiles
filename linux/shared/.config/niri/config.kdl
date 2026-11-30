@@ -139,16 +139,9 @@ environment {
 //    - hyprctl setcursor              → digantikan blok cursor {} di atas
 //    - xdg-desktop-portal-hyprland    → diganti xdg-desktop-portal-gnome
 //                                       (dependensi niri, dipasang otomatis)
-spawn-at-startup "waybar"
-spawn-at-startup "dunst"
-spawn-at-startup "copyq"
-spawn-at-startup "nm-applet" "--indicator"
-
-// Wallpaper: hyprpaper TIDAK dipakai lagi — IPC-nya butuh
-// HYPRLAND_INSTANCE_SIGNATURE yang tidak ada di niri. Diganti swaybg.
-spawn-sh-at-startup "$HOME/.local/bin/wallpaper-daemon"
-
-spawn-sh-at-startup "sleep 3 && nmcli dev wifi rescan"
+// dux-shell (dms): bar, notifications, launcher, control center, clipboard,
+// lock, wallpaper and the NetworkManager secret agent.
+spawn-at-startup "dms" "run"
 
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -175,28 +168,6 @@ window-rule {
     clip-to-geometry true
 }
 
-// popup-float-center + ukurannya masing-masing
-window-rule {
-    match app-id=r#"^wallpaper-picker$"#
-    open-floating true
-    default-column-width { fixed 760; }
-    default-window-height { fixed 560; }
-}
-
-window-rule {
-    match app-id=r#"^actions$"#
-    open-floating true
-    default-column-width { fixed 420; }
-    default-window-height { fixed 560; }
-}
-
-window-rule {
-    match app-id=r#"^power-menu$"#
-    open-floating true
-    default-column-width { fixed 360; }
-    default-window-height { fixed 370; }
-}
-
 // screenshot thumbnail — melayang, selalu di atas, pojok kanan bawah
 window-rule {
     match app-id=r#"^(floating-screenshot|screenshot-thumbnail)$"#
@@ -220,7 +191,7 @@ binds {
     Mod+Shift+Q { quit; }                       // dulu: hypr-logout.sh
     Ctrl+Alt+Delete { quit; }
 
-    Ctrl+Alt+L { spawn "hyprlock"; }            // hyprlock jalan di niri (ext-session-lock-v1)
+    Ctrl+Alt+L { spawn "dms" "ipc" "call" "lock" "lock"; }
     Ctrl+Alt+S { spawn "systemctl" "suspend"; }
 
     // ── Fokus (vim keys) ────────────────────────────────────────────────────
@@ -313,26 +284,28 @@ binds {
     Mod+Ctrl+Print { screenshot; }
 
     // ── Multimedia & kecerahan ──────────────────────────────────────────────
-    XF86AudioRaiseVolume allow-when-locked=true { spawn-sh "wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ 5%+"; }
-    XF86AudioLowerVolume allow-when-locked=true { spawn-sh "wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-"; }
-    XF86AudioMute allow-when-locked=true { spawn-sh "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"; }
-    XF86AudioMicMute allow-when-locked=true { spawn-sh "wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle"; }
-    XF86MonBrightnessUp allow-when-locked=true { spawn "brightnessctl" "-n2" "set" "5%+"; }
-    XF86MonBrightnessDown allow-when-locked=true { spawn "brightnessctl" "-n2" "set" "5%-"; }
-    XF86AudioNext allow-when-locked=true { spawn "playerctl" "next"; }
-    XF86AudioPrev allow-when-locked=true { spawn "playerctl" "previous"; }
-    XF86AudioPlay allow-when-locked=true { spawn "playerctl" "play-pause"; }
-    XF86AudioPause allow-when-locked=true { spawn "playerctl" "play-pause"; }
+    XF86AudioRaiseVolume allow-when-locked=true { spawn "dms" "ipc" "call" "audio" "increment" "5"; }
+    XF86AudioLowerVolume allow-when-locked=true { spawn "dms" "ipc" "call" "audio" "decrement" "5"; }
+    XF86AudioMute allow-when-locked=true { spawn "dms" "ipc" "call" "audio" "mute"; }
+    XF86AudioMicMute allow-when-locked=true { spawn "dms" "ipc" "call" "audio" "micmute"; }
+    XF86MonBrightnessUp allow-when-locked=true { spawn "dms" "ipc" "call" "brightness" "increment" "5" ""; }
+    XF86MonBrightnessDown allow-when-locked=true { spawn "dms" "ipc" "call" "brightness" "decrement" "5" ""; }
+    XF86AudioNext allow-when-locked=true { spawn "dms" "ipc" "call" "mpris" "next"; }
+    XF86AudioPrev allow-when-locked=true { spawn "dms" "ipc" "call" "mpris" "previous"; }
+    XF86AudioPlay allow-when-locked=true { spawn "dms" "ipc" "call" "mpris" "playPause"; }
+    XF86AudioPause allow-when-locked=true { spawn "dms" "ipc" "call" "mpris" "playPause"; }
 
     // ── Peluncur & aplikasi ─────────────────────────────────────────────────
-    Mod+Space { spawn "fuzzel"; }
-    Ctrl+Space { spawn "fuzzel"; }
-    Alt+Space { spawn "fuzzel"; }
+    Mod+Space { spawn "dms" "ipc" "call" "spotlight" "toggle"; }
+    Ctrl+Space { spawn "dms" "ipc" "call" "spotlight" "toggle"; }
+    Alt+Space { spawn "dms" "ipc" "call" "spotlight" "toggle"; }
     Ctrl+Alt+T { spawn "ghostty"; }
     Ctrl+Alt+E { spawn "dolphin"; }
-    Mod+V { spawn-sh "$HOME/.local/bin/clipboard-paste"; }
-    Mod+Y { spawn-sh "$HOME/.local/bin/wallpaper-picker"; }
-    Mod+X { spawn-sh "$HOME/.local/bin/actions"; }
+    Mod+V { spawn "dms" "ipc" "call" "clipboard" "toggle"; }
+    Mod+Y { spawn "dms" "ipc" "call" "dash" "toggle" "wallpaper"; }
+    Mod+X { spawn "dms" "ipc" "call" "powermenu" "toggle"; }
+    Mod+A { spawn "dms" "ipc" "call" "control-center" "toggle"; }
+    Mod+Ctrl+N { spawn "dms" "ipc" "call" "notifications" "toggle"; }
     Mod+F5 { spawn-sh "toggle-theme"; }
 
     // ── Lain-lain ───────────────────────────────────────────────────────────

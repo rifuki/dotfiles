@@ -112,11 +112,11 @@ bash ~/.dotfiles/macos/uninstall-brew.sh
 ### Tools (Arch, Fresh Hyprland Desktop)
 | Tool | Description |
 |------|-------------|
-| Hyprland stack | Hyprland, Waybar, Fuzzel, Ghostty, hyprlock, hyprpaper, swww |
-| System stack | PipeWire/WirePlumber, NetworkManager, Bluetooth, Dunst |
-| Desktop apps | Dolphin, Pavucontrol, CopyQ, Papirus icons, GTK/Qt theming helpers |
+| Hyprland stack | Hyprland (Lua config), Ghostty |
+| [dux-shell](https://github.com/duxlabs-dev/dux-shell) | Bar, launcher, notification center, control center, clipboard, lock screen, wallpaper, OSD (`dms`) |
+| System stack | PipeWire/WirePlumber, NetworkManager, Bluetooth |
+| Desktop apps | Dolphin, Pavucontrol, Papirus icons, GTK/Qt theming helpers, matugen |
 | Fonts | JetBrainsMono Nerd Font, FiraCode Nerd Font, Noto fonts, Terminus TTY font |
-| Rifuki Shell menus | Waybar launcher, quick actions, power menu, wallpaper picker |
 
 > **Note:** Arch install can bootstrap a very fresh TTY system. It installs packages with `pacman`, sets a readable TTY font, symlinks configs, and adds `.zprofile` to auto-start Hyprland on TTY1.
 
@@ -128,7 +128,6 @@ bash ~/.dotfiles/macos/uninstall-brew.sh
 - `ume`: Tiling window manager config and keybindings (macOS)
 - `screenshot-floating`: Gentoo/Hyprland screenshot app with temporary draggable thumbnails
 - `three-finger-drag`: Gentoo/Hyprland touchpad daemon for macOS-style three-finger drag/select
-- `wallpaper-picker` / `actions`: shared Waybar popup scripts for Arch + Gentoo
 - `neofetch`: Miku ASCII art + config (unified)
 - `yazi`: Terminal file manager with cross-platform opener
 - `.zshrc`: Cyan-magenta syntax highlighting, aliases, PATH setup
@@ -167,15 +166,7 @@ bash ~/.dotfiles/macos/uninstall-brew.sh
 │   └── uninstall.sh       # Debian uninstaller
 │
 ├── arch/
-│   ├── .config/
-│   │   ├── dunst/         # Notification daemon
-│   │   ├── ghostty/       # Terminal emulator config
-│   │   ├── hypr/          # Hyprland + hyprlock + hyprpaper
-│   │   ├── waybar/        # Rifuki Shell bar
-│   │   └── fuzzel/        # App launcher
-│   ├── .local/
-│   │   └── bin/           # Screenshot scripts
-│   ├── .zprofile          # Auto-start Hyprland on TTY1
+│   ├── .zprofile          # Auto-start Hyprland (start-hyprland) on TTY1
 │   ├── .zshrc             # Arch shell config
 │   ├── install.sh         # Arch installer
 │   └── uninstall.sh       # Arch uninstaller

@@ -30,17 +30,17 @@ hl.bind(superMod .. " + Q", hl.dsp.window.close())  -- Quit app
 hl.bind(superMod .. " + W", hl.dsp.window.close())  -- Close window
 
 -- ── System ───────────────────────────────────────────────────────────────────
-hl.bind(ctrlMod .. " + " .. altMod .. " + L", hl.dsp.exec_cmd("hyprlock"))
+hl.bind(ctrlMod .. " + " .. altMod .. " + L", hl.dsp.exec_cmd("dms ipc call lock lock"))
 hl.bind(ctrlMod .. " + " .. altMod .. " + S", hl.dsp.exec_cmd("systemctl suspend"))
 hl.bind(superMod .. " + SHIFT + Q", hl.dsp.exec_cmd(home .. "/.config/hypr/scripts/hypr-logout.sh"))
 
 -- ── Floating / grid / fullscreen ─────────────────────────────────────────────
 hl.bind(superMod .. " + return", hl.dsp.exec_cmd(bin .. "float-toggle"))     -- toggle float, 900x600 + center
-hl.bind(superMod .. " + V",      hl.dsp.exec_cmd(bin .. "clipboard-paste"))  -- clipboard picker + auto-paste
+hl.bind(superMod .. " + V",      hl.dsp.exec_cmd("dms ipc call clipboard toggle"))  -- clipboard history
 hl.bind(superMod .. " + F",      hl.dsp.exec_cmd(bin .. "zoom-toggle"))      -- zoom-fullscreen
 hl.bind(altMod   .. " + F",      hl.dsp.exec_cmd(bin .. "zoom-toggle"))
 
--- True fullscreen (hides waybar). hyprlang `fullscreen, 0` meant mode 0, which
+-- True fullscreen (hides the bar). hyprlang `fullscreen, 0` meant mode 0, which
 -- is full fullscreen rather than maximize.
 hl.bind(superMod .. " + SHIFT + F",      hl.dsp.window.fullscreen({ mode = "fullscreen", action = "toggle" }))
 hl.bind(superMod .. " + SHIFT + RETURN", hl.dsp.window.fullscreen({ mode = "fullscreen", action = "toggle" }))
@@ -104,27 +104,32 @@ hl.bind(superMod .. " + mouse:273", hl.dsp.window.resize(), { mouse = true })
 
 -- ── Laptop media and brightness keys ─────────────────────────────────────────
 local lockedRepeat = { locked = true, repeating = true }
-hl.bind("XF86AudioRaiseVolume",  hl.dsp.exec_cmd("wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ 5%+"), lockedRepeat)
-hl.bind("XF86AudioLowerVolume",  hl.dsp.exec_cmd("wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-"),      lockedRepeat)
-hl.bind("XF86AudioMute",         hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"),     lockedRepeat)
-hl.bind("XF86AudioMicMute",      hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle"),   lockedRepeat)
-hl.bind("XF86MonBrightnessUp",   hl.dsp.exec_cmd("brightnessctl -n2 set 5%+"),                  lockedRepeat)
-hl.bind("XF86MonBrightnessDown", hl.dsp.exec_cmd("brightnessctl -n2 set 5%-"),                  lockedRepeat)
+-- Routed through dms so each press also shows its OSD. Brightness steps are
+-- linear (5% of the range), not brightnessctl's -e4 curve.
+hl.bind("XF86AudioRaiseVolume",  hl.dsp.exec_cmd("dms ipc call audio increment 5"), lockedRepeat)
+hl.bind("XF86AudioLowerVolume",  hl.dsp.exec_cmd("dms ipc call audio decrement 5"), lockedRepeat)
+hl.bind("XF86AudioMute",         hl.dsp.exec_cmd("dms ipc call audio mute"),        { locked = true })
+hl.bind("XF86AudioMicMute",      hl.dsp.exec_cmd("dms ipc call audio micmute"),     { locked = true })
+hl.bind("XF86MonBrightnessUp",   hl.dsp.exec_cmd([[dms ipc call brightness increment 5 ""]]), lockedRepeat)
+hl.bind("XF86MonBrightnessDown", hl.dsp.exec_cmd([[dms ipc call brightness decrement 5 ""]]), lockedRepeat)
 
--- Requires playerctl
-hl.bind("XF86AudioNext",  hl.dsp.exec_cmd("playerctl next"),       { locked = true })
-hl.bind("XF86AudioPause", hl.dsp.exec_cmd("playerctl play-pause"), { locked = true })
-hl.bind("XF86AudioPlay",  hl.dsp.exec_cmd("playerctl play-pause"), { locked = true })
-hl.bind("XF86AudioPrev",  hl.dsp.exec_cmd("playerctl previous"),   { locked = true })
+hl.bind("XF86AudioNext",  hl.dsp.exec_cmd("dms ipc call mpris next"),      { locked = true })
+hl.bind("XF86AudioPause", hl.dsp.exec_cmd("dms ipc call mpris playPause"), { locked = true })
+hl.bind("XF86AudioPlay",  hl.dsp.exec_cmd("dms ipc call mpris playPause"), { locked = true })
+hl.bind("XF86AudioPrev",  hl.dsp.exec_cmd("dms ipc call mpris previous"),  { locked = true })
 
 -- ── App shortcuts ────────────────────────────────────────────────────────────
 -- Spotlight-style launcher on three different modifiers, as before.
-hl.bind(ctrlMod  .. " + SPACE", hl.dsp.exec_cmd(programs.menu))
-hl.bind(superMod .. " + SPACE", hl.dsp.exec_cmd(programs.menu))
-hl.bind(altMod   .. " + SPACE", hl.dsp.exec_cmd(programs.menu))
+local spotlight = "dms ipc call spotlight toggle"
+hl.bind(ctrlMod  .. " + SPACE", hl.dsp.exec_cmd(spotlight))
+hl.bind(superMod .. " + SPACE", hl.dsp.exec_cmd(spotlight))
+hl.bind(altMod   .. " + SPACE", hl.dsp.exec_cmd(spotlight))
 
-hl.bind(superMod .. " + Y",  hl.dsp.exec_cmd(bin .. "wallpaper-picker"))
-hl.bind(superMod .. " + X",  hl.dsp.exec_cmd(bin .. "actions"))
+hl.bind(superMod .. " + A",     hl.dsp.exec_cmd("dms ipc call control-center toggle"))
+hl.bind(superMod .. " + " .. ctrlMod .. " + N", hl.dsp.exec_cmd("dms ipc call notifications toggle"))
+hl.bind(superMod .. " + Y",     hl.dsp.exec_cmd("dms ipc call dash toggle wallpaper"))
+hl.bind(superMod .. " + X",     hl.dsp.exec_cmd("dms ipc call powermenu toggle"))
+hl.bind(superMod .. " + comma", hl.dsp.exec_cmd("dms ipc call settings focusOrToggle"))
 hl.bind(superMod .. " + F5", hl.dsp.exec_cmd("sh -lc 'toggle-theme'"))  -- dark/light, resolved via PATH
 
 hl.bind(ctrlMod .. " + " .. altMod .. " + T", hl.dsp.exec_cmd(programs.terminal))

@@ -3,14 +3,10 @@
 -- =============================================================================
 --  This file only wires modules together. Put actual settings in conf/*.lua.
 --
---  WHY LUA: Hyprland >=0.55 deprecated hyprlang, and `main` (development toward
---  0.57) has already deleted src/config/legacy entirely. 0.56.2 still falls back
---  to hyprland.conf when no hyprland.lua exists, so the old config kept working
---  — but that fallback disappears in 0.57. This file being present means the Lua
---  path is used and hyprland.conf is ignored.
---
---  ROLLBACK: rename this file (e.g. hyprland.lua.off). Hyprland then finds no Lua
---  config and reads hyprland.conf again, which is still on disk beside it.
+--  WHY LUA: Hyprland 0.57 removed hyprlang; hyprland.conf is no longer read at
+--  all. The old .conf files were deleted with the move to dux-shell, so there is
+--  no hyprlang rollback left. Pin Hyprland <=0.54 and restore them from git
+--  history if one is ever needed.
 --
 --  Each require() gets its own Lua scope, so a runtime error in one module does
 --  not abort the others. Loading a module that does not exist IS fatal, however
