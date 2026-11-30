@@ -6,8 +6,10 @@
 
 hl.config({
     general = {
-        gaps_in  = 5,
-        gaps_out = 20,
+        -- dux's frame already reserves 6px on each edge (frameThickness), so the
+        -- outer gap is 6 + 2 = 8px, matching 2 x gaps_in between windows.
+        gaps_in  = 4,
+        gaps_out = 2,
 
         border_size = 2,
 
