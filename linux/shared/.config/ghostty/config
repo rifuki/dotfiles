@@ -11,7 +11,7 @@ cursor-style = block
 cursor-style-blink = true
 
 ## Theme & Appearance
-theme = tokyonight
+theme = TokyoNight Night
 background = #000000
 background-opacity = 0.65
 background-blur-radius = 10
