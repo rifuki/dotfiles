@@ -117,3 +117,6 @@ add-zsh-hook precmd  __osc7_report_cwd
 add-zsh-hook precmd  __set_pane_title
 __osc7_report_cwd
 __set_pane_title
+
+# Added by Devin
+export PATH="/Users/rifuki/.codeium/windsurf/bin:$PATH"
