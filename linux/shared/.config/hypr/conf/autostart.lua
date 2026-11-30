@@ -39,5 +39,9 @@ hl.on("hyprland.start", function()
     -- dux-shell (dms): bar, notifications, launcher, control center, clipboard,
     -- lock and wallpaper, plus the NetworkManager secret agent nm-applet used to be.
     hl.exec_cmd("dms run")
+
+    -- Screen for negi on the phone. --gpu captures to DMA-BUF so neatvnc can
+    -- encode H.264 with VAAPI; without it every client gets tight/raw.
+    hl.exec_cmd("wayvnc --gpu --render-cursor --max-fps=60")
     hl.exec_cmd("hyprctl setcursor theme_miku-cursor 24")
 end)
